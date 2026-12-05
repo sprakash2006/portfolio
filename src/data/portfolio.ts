@@ -12,7 +12,7 @@ export const profile = {
   email: "prakashswami.dev@gmail.com",
   phone: "+91 8767690131",
   resume: "/prakash-swami-cv.pdf",
-  photo: "/prakash-v6.jpg",
+  photo: "/prakash-v7.jpg",
   // Web3Forms access key for the contact form (https://web3forms.com). It's meant to be public.
   web3formsKey: "6b4b537f-8d44-468a-ae9a-021b59157040",
   // Usernames for the activity heatmaps
