@@ -7,6 +7,10 @@ export const profile = {
   monogram: "PS",
   role: "Full-Stack Developer",
   location: "Pune, India",
+  // Live site address: used for link previews, the sitemap and search results
+  site: "https://prakashswami.tech",
+  // Shown under the signature in the hero
+  availability: "Open to internships & freelance work",
   intro:
     "Versatile creator of innovative, efficient, and user-focused digital solutions across web and beyond.",
   email: "prakashswami.dev@gmail.com",
@@ -234,6 +238,9 @@ export type Project = {
   year: string;
   category: string;
   overview: string[]; // paragraphs
+  // Results: what the project achieved (real numbers where there are any). The first one is
+  // also shown on the home page card.
+  outcomes?: string[];
   features: string[];
   screenshots: { src: string; alt: string }[]; // shown one at a time on the project page; put images in /public/projects/<slug>/
 };
@@ -254,6 +261,11 @@ export const projects: Project[] = [
       // TODO
       "MediChain gives patients ownership of their medical records. Files are encrypted before they leave the server, stored on IPFS, and every access event is written to the Polygon blockchain as a tamper-proof audit trail.",
       "Placeholder: describe your role across the four repositories (mobile app, web portal, backend, smart contracts) and the hardest problem you solved.",
+    ],
+    outcomes: [
+      "Patients share, expire and revoke access to records without paying any gas fees",
+      "Live web portal, alongside a Flutter mobile app for patients",
+      "Every grant, revoke, view and download lands on an immutable Polygon audit log",
     ],
     features: [
       // TODO
@@ -279,6 +291,12 @@ export const projects: Project[] = [
       "The GP Edge is a full-stack SaaS platform for General Practitioners, built during my internship at Career Craftly. It brings study, billing and exam preparation into one personalized dashboard with real-time analytics.",
       "Placeholder: describe the problem GPs faced, your role on the team, and the architecture decisions behind the platform.",
     ],
+    outcomes: [
+      "In production for Australian GP registrars: 38 pages plus a full admin CMS",
+      "Exam-prep LCP cut by 38%, navigation time by 64% and payload by 94%",
+      "Government Medicare billing notes turned into searchable items and compliance checklists",
+      "Stripe subscriptions with webhook-driven access, so paying users get in instantly",
+    ],
     features: [
       // TODO
       "Personalized dashboard with real-time study analytics",
@@ -301,6 +319,11 @@ export const projects: Project[] = [
       // TODO
       "SolarMitra turns a smartphone into a rooftop solar surveyor. Users map their roof in AR, the app detects shading obstacles on-device, and it produces a complete solar feasibility report in under two minutes, with no site visit needed.",
       "Placeholder: describe your role on the team and the parts of the app you built.",
+    ],
+    outcomes: [
+      "A full rooftop solar feasibility report in under 2 minutes, with no site visit",
+      "Obstacle detection runs on the phone itself, so the scan needs no server",
+      "Shows each household its PM Surya Ghar subsidy, ROI and payback period",
     ],
     features: [
       // TODO
@@ -326,6 +349,11 @@ export const projects: Project[] = [
       "PaperTrail is a full-stack Retrieval-Augmented Generation platform. Users upload their documents and ask questions in plain language, and get answers backed by citations to the exact source passages.",
       "Placeholder: describe the ingestion pipeline, how duplicate detection works, and how you kept hallucinations low.",
     ],
+    outcomes: [
+      "Every answer cites the exact file, page and section it came from",
+      "People only retrieve what their role allows: permissions are checked inside the vector search",
+      "Contradictions between sources are detected and resolved by recency and source priority",
+    ],
     features: [
       // TODO
       "Upload PDF, Word, Excel and CSV documents",
@@ -347,6 +375,10 @@ export const projects: Project[] = [
     overview: [
       "My personal portfolio, built with Next.js 16 and Tailwind CSS v4. It brings my experience, skills, projects and activity together on one fast, mostly static site, with a separate detail page for every project.",
       "The design has eight switchable themes, each with its own accent colour that carries through the whole site, from the animated dot-field background to the heatmaps and the cursor-friendly navbar.",
+    ],
+    outcomes: [
+      "Live at prakashswami.tech, with every project and certificate page built ahead of time",
+      "Eight themes switch instantly with no flash on load",
     ],
     features: [
       "Eight colour themes, applied before the first paint so there's no flash",
@@ -394,6 +426,9 @@ export const projects: Project[] = [
       // TODO
       "GharBudget is a cross-platform mobile app that helps households track expenses, set budgets and understand their spending through interactive charts, with data synced in real time across devices.",
       "Placeholder: describe the team, your part in it, and the design decisions behind the app.",
+    ],
+    outcomes: [
+      "Published at IEEE PuneCon 2025 and indexed in IEEE Xplore",
     ],
     features: [
       // TODO

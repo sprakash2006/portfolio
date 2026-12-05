@@ -58,6 +58,27 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           ))}
         </section>
 
+        {project.outcomes && project.outcomes.length > 0 && (
+          <section className="space-y-4">
+            <h2 className={heading}>
+              <span className="text-red-500">{"// "}</span>Outcomes
+            </h2>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {project.outcomes.map((o) => (
+                <li
+                  key={o}
+                  className="flex items-start gap-3 rounded-2xl border border-border/60 bg-card/40 p-4 text-sm leading-relaxed sm:text-[15px]"
+                >
+                  <span aria-hidden className="mt-0.5 shrink-0 font-mono font-bold text-red-500">
+                    ↗
+                  </span>
+                  {o}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         <section className="space-y-4">
           <h2 className={heading}>
             <span className="text-red-500">{"// "}</span>Tech Stack

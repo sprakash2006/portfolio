@@ -81,9 +81,13 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="relative w-full shrink-0 pb-16 pt-2 sm:px-6 sm:pb-[98px]">
-        {/* ScrollRead fades this out as the About section comes up */}
-        <h1 id="hero-name">
+      {/* ScrollRead fades the signature and availability out as the About section comes up.
+          Phones: availability centred under the signature. Wider: on the right, level with it. */}
+      <div
+        id="hero-name"
+        className="relative flex w-full shrink-0 flex-col items-center gap-4 pb-16 pt-2 sm:flex-row sm:items-end sm:justify-between sm:px-6 sm:pb-[98px]"
+      >
+        <h1 className="w-full sm:w-auto">
           <span className="sr-only">{profile.name}</span>
           {/* Signature drawn on load (see .signature in globals.css); centred on phones */}
           <svg aria-hidden viewBox="0 18 620 104" className="signature mx-auto h-auto w-full max-w-[18rem] overflow-visible text-foreground sm:mx-0 sm:max-w-[20rem]">
@@ -99,6 +103,20 @@ export default function Hero() {
             </text>
           </svg>
         </h1>
+
+        <a
+          href="#contact"
+          className="group inline-flex shrink-0 animate-fade-up items-center gap-2.5 rounded-full border border-border bg-card/70 px-4 py-2 font-mono text-xs text-muted-foreground backdrop-blur transition-colors hover:border-green-500/50 hover:text-foreground sm:mb-3"
+        >
+          <span className="relative flex size-2">
+            <span className="absolute inset-0 animate-ping rounded-full bg-green-500 opacity-60 motion-reduce:hidden" />
+            <span className="relative size-2 rounded-full bg-green-500" />
+          </span>
+          {profile.availability}
+          <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5">
+            →
+          </span>
+        </a>
       </div>
 
       {/* Phones: all five links in one centred, wrapping row. Wider: two right-aligned lines. */}

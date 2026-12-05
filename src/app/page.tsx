@@ -11,9 +11,27 @@ import Section from "@/components/Section";
 import SkillsBento from "@/components/SkillsBento";
 import { about, aboutHighlights, profile } from "@/data/portfolio";
 
+// Structured data so search engines can show a proper result for my name
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  jobTitle: profile.role,
+  url: profile.site,
+  image: `${profile.site}${profile.photo}`,
+  email: `mailto:${profile.email}`,
+  address: { "@type": "PostalAddress", addressLocality: "Pune", addressCountry: "IN" },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Vishwakarma Institute of Technology, Pune" },
+  sameAs: [profile.socials.linkedin, profile.socials.github, profile.socials.leetcode],
+};
+
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
+      />
       <Loader />
 
       <Hero />

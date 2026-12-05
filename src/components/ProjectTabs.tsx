@@ -339,6 +339,15 @@ export default function ProjectTabs() {
               <p className="mt-3.5 text-[15px] leading-relaxed text-muted-foreground">
                 {p.description}
               </p>
+              {/* The headline result, when the project has one */}
+              {p.outcomes?.[0] && (
+                <p className="mt-3 flex items-start gap-2 text-sm font-medium leading-snug text-foreground">
+                  <span aria-hidden className="shrink-0 font-mono font-bold text-red-500">
+                    ↗
+                  </span>
+                  {p.outcomes[0]}
+                </p>
+              )}
               <div className="mt-4 flex flex-wrap gap-1.5">
                 {p.tags.slice(0, 5).map((t) => (
                   <span

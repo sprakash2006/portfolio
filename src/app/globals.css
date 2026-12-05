@@ -47,6 +47,7 @@
   --font-pixel: var(--font-pixel);
   --font-mono: var(--font-mono);
   --animate-loader-word: loader-word 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-loader-blink: loader-blink 0.5s ease-in-out both;
   --animate-fade-up: fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
@@ -56,6 +57,29 @@
     opacity: 0;
     transform: translateY(40%);
   }
+}
+
+/* Page loader, returning visitors: each square of the 3×3 grid blinks once */
+@keyframes loader-blink {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* The full intro plays on the first visit only; later visits get the square blink
+   (.intro-seen is set on <html> before paint by introScript in Loader.tsx) */
+.loader-quick {
+  display: none;
+}
+.intro-seen .loader-full {
+  display: none;
+}
+.intro-seen .loader-quick {
+  display: flex;
 }
 
 /* Hero signature: glyph outlines are traced like a pen stroke, then the letters fill in.
@@ -71,6 +95,11 @@
   animation:
     sign-draw 4.5s cubic-bezier(0.45, 0, 0.25, 1) 1.9s forwards,
     sign-fill 1.2s ease 5.9s forwards;
+}
+
+/* After the short loader the signature starts sooner */
+.intro-seen .signature text {
+  animation-delay: 0.9s, 4.9s;
 }
 
 @keyframes sign-draw {
