@@ -221,7 +221,6 @@ export const skills: { title: string; blurb: string; items: Skill[] }[] = [
 export type Project = {
   slug: string; // URL of the detail page: /projects/<slug>
   title: string;
-  tagline: string; // white text over the banner: what it is in about six words
   description: string; // one-liner shown on the home page card
   tags: string[];
   code?: string;
@@ -244,7 +243,6 @@ export const projects: Project[] = [
   {
     slug: "medichain",
     title: "MediChain",
-    tagline: "Medical records, fully in the patient's control",
     description:
       "Patient-owned medical records: files are AES-256 encrypted onto IPFS, and every grant, revoke, view and download is logged on Polygon. Gasless for patients via an ERC-2771 relayer, with Flutter and React apps.",
     tags: ["Flutter", "React", "Node.js", "Solidity", "Polygon", "IPFS", "Supabase"],
@@ -279,7 +277,6 @@ export const projects: Project[] = [
   {
     slug: "the-gp-edge",
     title: "The GP Edge",
-    tagline: "One-stop study, exam prep and analytics for GPs",
     description:
       "Full-stack SaaS platform for General Practitioners: study analytics, an AI-powered Medicare billing lookup and an exam-prep system with mock tests and PDF reports.",
     tags: ["Next.js", "TypeScript", "PostgreSQL", "Clerk", "Gemini API"],
@@ -315,7 +312,6 @@ export const projects: Project[] = [
   {
     slug: "solarmitra",
     title: "SolarMitra",
-    tagline: "Scan your roof in AR, get a detailed solar report",
     description:
       "AR rooftop solar assessment app: maps the roof in AR, detects obstacles on-device with YOLOv8, pulls PVGIS irradiance data and estimates PM Surya Ghar subsidies, then generates a PDF report in under 2 minutes.",
     tags: ["Flutter", "Dart", "ARCore / ARKit", "YOLOv8", "TensorFlow Lite", "PVGIS API"],
@@ -350,7 +346,6 @@ export const projects: Project[] = [
   {
     slug: "papertrail",
     title: "PaperTrail",
-    tagline: "Role-based RAG for every level of an organisation",
     description:
       "RAG knowledge retrieval system for PDF, Word, Excel and CSV documents, with semantic indexing, duplicate detection and citation-backed answers.",
     tags: ["React", "Python", "Supabase", "ChromaDB", "OpenAI API"],
@@ -384,7 +379,6 @@ export const projects: Project[] = [
   {
     slug: "portfolio",
     title: "Developer Portfolio",
-    tagline: "My portfolio Site",
     description:
       "This site: a themeable developer portfolio with live GitHub and LeetCode heatmaps, project detail pages and a working contact form.",
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "three.js"],
@@ -417,7 +411,6 @@ export const projects: Project[] = [
   {
     slug: "inboxly",
     title: "Inboxly",
-    tagline: "Run marketing campaigns in your browser, no code",
     description:
       "WhatsApp Business messaging with a built-in sales CRM: shared inbox, bulk campaigns, a workflow builder, a Gemini-powered auto-reply agent, and leads and deals on a Kanban pipeline.",
     tags: ["React", "Node.js", "Express", "PostgreSQL", "Prisma", "Redis", "BullMQ", "WhatsApp Cloud API", "Gemini API"],
@@ -446,7 +439,6 @@ export const projects: Project[] = [
   {
     slug: "gharbudget",
     title: "GharBudget",
-    tagline: "Household budgeting, synced across phones",
     description:
       "Cross-platform household expense manager with real-time cloud sync, budgeting, categories and interactive spending charts.",
     tags: ["React Native", "TypeScript", "Firebase"],
@@ -478,7 +470,6 @@ export const projects: Project[] = [
   {
     slug: "ai-business-analyst-agent",
     title: "AI Business Analyst Agent",
-    tagline: "From ideas and meetings to versioned, human-approved reports",
     description:
       "Industry project: an LLM analyst workspace that turns project evidence into reviewed, source-cited requirements, BRD/SRS documents, user stories, API and database designs, sprint plans and proposals, with human approval at every step.",
     tags: ["Next.js", "TypeScript", "Supabase", "FastAPI", "OpenRouter", "LLM Agents"],

@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import BannerText from "./BannerText";
 import TiltCard from "./TiltCard";
 
 type Shot = { src: string; alt: string };
@@ -11,9 +10,8 @@ const button =
   "rounded-full border border-border/60 bg-card/40 p-2 text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary disabled:pointer-events-none disabled:opacity-30";
 
 // One project screenshot at a time, full width with the tilt-on-hover effect;
-// the ‹ › buttons (or arrow keys) step through the rest. The tagline sits on the first one,
-// the banner.
-export default function ScreenshotViewer({ shots, label, tagline }: { shots: Shot[]; label: string; tagline: string }) {
+// the ‹ › buttons (or arrow keys) step through the rest.
+export default function ScreenshotViewer({ shots, label }: { shots: Shot[]; label: string }) {
   const [index, setIndex] = useState(0);
   const go = (to: number) => setIndex(Math.min(shots.length - 1, Math.max(0, to)));
   const shot = shots[index];
@@ -42,7 +40,6 @@ export default function ScreenshotViewer({ shots, label, tagline }: { shots: Sho
             className="animate-fade-up object-cover"
             loading="eager"
           />
-          {index === 0 && <BannerText>{tagline}</BannerText>}
         </div>
       </TiltCard>
 

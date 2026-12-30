@@ -38,18 +38,12 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         </Link>
 
         <header className="space-y-3">
-          <div className="flex items-center gap-2 font-mono text-[11px] text-muted-foreground">
-            {project.year}
-            <span className="rounded-full border border-border/60 px-2 py-0.5 uppercase tracking-wider text-primary">
-              {project.category}
-            </span>
-          </div>
           <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{project.title}</h1>
           <p className="text-sm text-muted-foreground sm:text-base">{project.description}</p>
         </header>
 
         {project.screenshots.length > 0 && (
-          <ScreenshotViewer shots={project.screenshots} label={`${project.title} screenshots`} tagline={project.tagline} />
+          <ScreenshotViewer shots={project.screenshots} label={`${project.title} screenshots`} />
         )}
 
         <section className="space-y-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
