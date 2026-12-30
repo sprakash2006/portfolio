@@ -245,6 +245,9 @@ export default function ProjectTabs() {
                 <span className="font-display text-[15px] font-semibold leading-tight">
                   {proj.title}
                 </span>
+                {i < SCROLL_STEPS && (
+                  <Image src="/star.png" alt="Featured" width={16} height={16} className="shrink-0 md:ml-auto" />
+                )}
               </button>
             );
           })}

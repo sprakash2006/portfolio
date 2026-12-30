@@ -234,22 +234,18 @@ body {
   }
 }
 
-/* Education: big outlined score that fills red from the bottom up once .edu-num-filled is
-   added (when it scrolls into view). The red is a background clipped to the glyphs, so it
-   lines up exactly; the grey outline fades away as it fills. */
+/* Education: the big score fills red from the bottom up once .edu-num-filled is added (when
+   it scrolls into view). The red is a background clipped to the glyphs. No text stroke: on
+   this variable font it draws the glyphs' overlapping contours as stray white lines. */
 .edu-num {
   color: transparent;
-  -webkit-text-stroke: 1.5px color-mix(in oklab, var(--foreground) 35%, transparent);
   background: linear-gradient(var(--color-red-500), var(--color-red-500)) no-repeat bottom / 100% 0%;
   -webkit-background-clip: text;
   background-clip: text;
-  transition:
-    background-size 1.6s cubic-bezier(0.3, 0.9, 0.3, 1),
-    -webkit-text-stroke-color 0.6s ease 1s;
+  transition: background-size 1.6s cubic-bezier(0.3, 0.9, 0.3, 1);
 }
 .edu-num-filled {
   background-size: 100% 100%;
-  -webkit-text-stroke-color: transparent;
 }
 
 /* Activity card: the @handle link fades in when the tab changes (remounted via key) */

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { education } from "@/data/portfolio";
 
-// One entry: a huge outlined score that fills red from the bottom when it scrolls into view,
+// One entry: a huge score that fills red from the bottom when it scrolls into view,
 // with the qualification, school and coursework beside it. Rendered as a row of the parent's
 // subgrid.
 function Entry({ entry, delay }: { entry: (typeof education)[number]; delay: number }) {
@@ -38,7 +38,7 @@ function Entry({ entry, delay }: { entry: (typeof education)[number]; delay: num
         className={`edu-num pb-[0.04em] pr-[0.12em] pt-[0.04em] font-display text-[clamp(5.625rem,15vw,11.875rem)] font-black leading-[0.85] tracking-[-0.02em] sm:justify-self-end ${
           filled ? "edu-num-filled" : ""
         }`}
-        style={{ transitionDelay: `${delay}ms, ${delay + 1000}ms` }}
+        style={{ transitionDelay: `${delay}ms` }}
       >
         {entry.score}
         {unit}
