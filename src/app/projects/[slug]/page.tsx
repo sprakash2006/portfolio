@@ -49,7 +49,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         </header>
 
         {project.screenshots.length > 0 && (
-          <ScreenshotViewer shots={project.screenshots} label={`${project.title} screenshots`} />
+          <ScreenshotViewer shots={project.screenshots} label={`${project.title} screenshots`} tagline={project.tagline} />
         )}
 
         <section className="space-y-4 text-sm leading-relaxed text-muted-foreground sm:text-base">

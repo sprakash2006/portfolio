@@ -8,6 +8,7 @@ import {
   useState,
 } from "react";
 import { projects, type Project } from "@/data/portfolio";
+import BannerText from "./BannerText";
 import { ExternalIcon, GithubIcon, MediumIcon } from "./icons";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -269,9 +270,14 @@ export default function ProjectTabs() {
             <Link
               href={`/projects/${p.slug}`}
               aria-label={`${p.title}: more details`}
-              className="group/media relative block aspect-[16/10] shrink-0 overflow-hidden rounded-[14px] bg-muted/30 md:aspect-auto md:min-h-0 md:flex-1 md:shrink"
+              className="group/media relative block aspect-[16/10] shrink-0 overflow-hidden rounded-[14px] bg-black md:aspect-auto md:min-h-0 md:flex-1 md:shrink"
             >
-              <Media key={p.slug} project={p} onScreen={onScreen} />
+              {/* On md+ the frame is short, so the banner shrinks a little to leave a strip for
+                  the tagline; its sides fade out so the edges don't show */}
+              <span className="absolute inset-0 overflow-hidden md:inset-x-[7%] md:bottom-[14%] md:[mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]">
+                <Media key={p.slug} project={p} onScreen={onScreen} />
+              </span>
+              <BannerText>{p.tagline}</BannerText>
             </Link>
 
             <div className="flex min-w-0 flex-col px-1 pb-1">
