@@ -126,7 +126,7 @@
   }
 }
 
-/* Projects showcase: the new project slides in from the side of the tab you picked */
+/* Projects showcase: the picked project slides in */
 @keyframes project-from-right {
   from {
     opacity: 0;
@@ -134,24 +134,12 @@
   }
 }
 
-@keyframes project-from-left {
-  from {
-    opacity: 0;
-    transform: translateX(-30px);
-  }
-}
-
 .project-from-right {
   animation: project-from-right 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.project-from-left {
-  animation: project-from-left 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .project-from-right,
-  .project-from-left {
+  .project-from-right {
     animation: none;
   }
 }

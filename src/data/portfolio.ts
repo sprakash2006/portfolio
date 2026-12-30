@@ -71,7 +71,7 @@ export const education = [
     period: "2024 — 2028",
     title: "B.Tech in Computer Engineering",
     place: "VIT Pune",
-    score: "8.84",
+    score: "8.88",
     result: "CGPA",
     focus: "DSA, DBMS, Operating systems, OOP, Agile",
   },
