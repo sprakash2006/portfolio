@@ -51,7 +51,7 @@ export const aboutHighlights = [
   "MediChain",
   "AI features",
   "The GP Edge",
-  "400+",
+  "540+",
   "movies",
   "cricket",
   "rap",
@@ -60,7 +60,7 @@ export const aboutHighlights = [
 // {photo} marks where the hero photo lands in the text as you scroll down (see ScrollRead)
 export const about = [
   "I'm {photo} Prakash Swami, a Full-Stack Developer and Computer Engineering student at VIT Pune who enjoys turning ideas into products people actually use. As CTO and co-founder of MediChain, I lead the technology behind a platform that puts patients in control of their medical records.",
-  "I work across the stack with React, Next.js, Node.js and PostgreSQL, and I like building AI features with LLMs, LangChain and RAG. During my internship at Career Craftly, I built The GP Edge for a client in Australia, owning the system design and backend development with Next.js, TypeScript, PostgreSQL and the Gemini API. With 400+ LeetCode problems solved, my fundamentals in data structures and algorithms stay sharp.",
+  "I work across the stack with React, Next.js, Node.js and PostgreSQL, and I like building AI features with LLMs, LangChain and RAG. During my internship at Career Craftly, I built The GP Edge for a client in Australia, owning the system design and backend development with Next.js, TypeScript, PostgreSQL and the Gemini API. With 540+ LeetCode problems solved, my fundamentals in data structures and algorithms stay sharp.",
   "Away from the keyboard, I'm usually watching movies, playing cricket, listening to rap or trying out something new in tech.",
 ];
 
@@ -218,13 +218,6 @@ export const skills: { title: string; blurb: string; items: Skill[] }[] = [
   },
 ];
 
-// Placeholder screenshots shared by every project until real ones are added
-// TODO: replace each project's `screenshots` with its own images in /public/projects/<slug>/
-const SAMPLE_SCREENSHOTS = [1, 2, 3, 4, 5].map((n) => ({
-  src: `/projects/samples/sample-${String(n).padStart(2, "0")}.jpg`,
-  alt: `Sample screenshot ${n}`,
-}));
-
 export type Project = {
   slug: string; // URL of the detail page: /projects/<slug>
   title: string;
@@ -245,7 +238,7 @@ export type Project = {
   screenshots: { src: string; alt: string }[]; // shown one at a time on the project page; put images in /public/projects/<slug>/
 };
 
-// Detail-page fields (year, category, overview, features, screenshots) are placeholders marked TODO.
+// Detail-page fields (year, category, overview, features) are placeholders marked TODO.
 export const projects: Project[] = [
   {
     slug: "medichain",
@@ -274,7 +267,12 @@ export const projects: Project[] = [
       "Gasless for patients through an ERC-2771 relayer",
       "View-only secure viewer for doctors with watermarks and timed sessions",
     ],
-    screenshots: SAMPLE_SCREENSHOTS,
+    screenshots: [
+      {
+        src: "/projects/medichain/banner.jpg",
+        alt: "Glass medical folder secured by a locked ring, linked into a chain of glowing blocks",
+      },
+    ],
   },
   {
     slug: "the-gp-edge",
@@ -304,7 +302,12 @@ export const projects: Project[] = [
       "AI-powered Medicare (MBS) billing lookup with semantic search",
       "Exam prep with quizzes, mock tests, mastery scoring and PDF reports",
     ],
-    screenshots: SAMPLE_SCREENSHOTS,
+    screenshots: [
+      {
+        src: "/projects/the-gp-edge/banner.jpg",
+        alt: "Glass analytics dashboard with a stethoscope draped over it, linked to a billing lookup card and an exam checklist",
+      },
+    ],
   },
   {
     slug: "solarmitra",
@@ -333,7 +336,12 @@ export const projects: Project[] = [
       "PM Surya Ghar subsidy, ROI and payback calculations",
       "16-section PDF report generated entirely on the phone",
     ],
-    screenshots: SAMPLE_SCREENSHOTS,
+    screenshots: [
+      {
+        src: "/projects/solarmitra/banner.jpg",
+        alt: "Glass house with rooftop solar panels being scanned by a phone, linked to a solar report",
+      },
+    ],
   },
   {
     slug: "papertrail",
@@ -361,7 +369,12 @@ export const projects: Project[] = [
       "Duplicate document detection",
       "Citation-backed, low-hallucination answers",
     ],
-    screenshots: SAMPLE_SCREENSHOTS,
+    screenshots: [
+      {
+        src: "/projects/papertrail/banner.jpg",
+        alt: "Document pages feeding a glowing AI sphere that produces an answer card linked back to its source line",
+      },
+    ],
   },
   {
     slug: "portfolio",
@@ -388,7 +401,12 @@ export const projects: Project[] = [
       "Contact form that delivers straight to my inbox through Web3Forms",
       "Animated WebGL dot-field background that pauses off-screen and respects reduced motion",
     ],
-    screenshots: SAMPLE_SCREENSHOTS,
+    screenshots: [
+      {
+        src: "/projects/portfolio/banner.jpg",
+        alt: "Glass browser window showing a portfolio page, linked to a coding activity heatmap and a code card",
+      },
+    ],
   },
   {
     slug: "inboxly",
@@ -411,7 +429,12 @@ export const projects: Project[] = [
       "Workflow builder and a Gemini-powered auto-reply agent",
       "Leads, a drag-and-drop deals pipeline and follow-up tasks",
     ],
-    screenshots: SAMPLE_SCREENSHOTS,
+    screenshots: [
+      {
+        src: "/projects/inboxly/banner.jpg",
+        alt: "Glass inbox tray with chat bubbles, a megaphone sending paper planes, and a sales board with a card moving across",
+      },
+    ],
   },
   {
     slug: "gharbudget",
@@ -420,7 +443,7 @@ export const projects: Project[] = [
       "Cross-platform household expense manager with real-time cloud sync, budgeting, categories and interactive spending charts.",
     tags: ["React Native", "TypeScript", "Firebase"],
     code: "https://github.com/sprakash2006/GharBudget",
-    year: "2026", // TODO
+    year: "2025",
     category: "Mobile", // TODO
     overview: [
       // TODO
@@ -437,7 +460,12 @@ export const projects: Project[] = [
       "Budgets and expense categories",
       "Interactive spending analytics charts",
     ],
-    screenshots: SAMPLE_SCREENSHOTS,
+    screenshots: [
+      {
+        src: "/projects/gharbudget/banner.jpg",
+        alt: "Glass phone showing a household budget chart, with spending categories, a wallet and coins, and two phones synced through a cloud",
+      },
+    ],
   },
   {
     slug: "ai-business-analyst-agent",
@@ -459,7 +487,12 @@ export const projects: Project[] = [
       "Edit, approve or request revisions, with dependency gates between artifacts",
       "Export approved artifacts as DOCX, PDF or JSON",
     ],
-    screenshots: SAMPLE_SCREENSHOTS,
+    screenshots: [
+      {
+        src: "/projects/ai-business-analyst-agent/banner.jpg",
+        alt: "Notes, documents and meeting audio flowing into an AI chip, through an approval seal, and out as requirements, diagrams and a sprint plan",
+      },
+    ],
   },
 ];
 
